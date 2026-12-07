@@ -1,0 +1,54 @@
+[package]
+name = "laravel-moamalat-pay"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Moamalat (Libya) payment gateway: Lightbox secure hashes, transaction lookup, refunds and notification verification, with an optional Laravel for Rust service provider"
+license = "MIT"
+repository = "https://github.com/MElkmeshi/laravel-moamalat-pay-rust"
+documentation = "https://docs.rs/laravel-moamalat-pay"
+readme = "README.md"
+keywords = ["moamalat", "libya", "payments", "lightbox", "laravel"]
+categories = ["api-bindings", "web-programming"]
+include = ["/src/", "/tests/", "/database/", "/scripts/", "/build.rs", "/README.md", "/LICENSE.md", "/CHANGELOG.md"]
+
+[lib]
+name = "moamalat_pay"
+
+[features]
+laravel = ["dep:laravel"]
+database = ["laravel", "laravel/database"]
+
+[package.metadata.docs.rs]
+features = ["database", "laravel/database-sqlite"]
+
+[dependencies]
+hmac = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+laravel = { package = "laravel-rust", version = ">=0.2, <1", default-features = false, optional = true }
+
+[dev-dependencies]
+laravel = { package = "laravel-rust", version = ">=0.2, <1", default-features = false, features = ["database-sqlite"] }
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[[test]]
+name = "laravel"
+required-features = ["laravel"]
+
+[[test]]
+name = "database"
+required-features = ["database"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
